@@ -1,0 +1,22 @@
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.xcscmblueprint
+.swiftpm/
+
+# macOS
+.DS_Store
+
+# Local tooling config, not part of the app
+.claude/
+
+# CLIP model binaries — too large for git (the text encoder weights alone are
+# ~121MB, over GitHub's 100MB hard limit). Fetch them with Scripts/download_models.sh
+# instead of committing them.
+FrameSeek/ML/Resources/*.mlpackage/
+
+# Scratch/reference material, not part of the shipped app
+scratch_ref/
