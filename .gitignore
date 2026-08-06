@@ -20,3 +20,8 @@ FrameSeek/ML/Resources/*.mlpackage/
 
 # Scratch/reference material, not part of the shipped app
 scratch_ref/
+
+# Personal notes/tooling, kept local-only by choice
+ARCHITECTURE.md
+SETUP.md
+Scripts/
