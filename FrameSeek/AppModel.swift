@@ -13,6 +13,11 @@ final class AppModel: ObservableObject {
     @Published private(set) var loadState: LoadState = .loading
     @Published var authorizationStatus: PHAuthorizationStatus = PHPhotoLibrary.authorizationStatus(for: .readWrite)
 
+    var isReady: Bool {
+        if case .ready = loadState { return true }
+        return false
+    }
+
     private(set) var embeddingStore: EmbeddingStore!
     private(set) var imageEncoder: CLIPImageEncoder!
     private(set) var textEncoder: CLIPTextEncoder!
