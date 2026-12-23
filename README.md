@@ -9,6 +9,18 @@ You can also **ask your photos questions** in plain English: "Where was I on Dec
 
 <p align="center"><img src="docs/media/demo.gif" alt="FrameSeek demo: searching for 'dog at the beach', then asking 'Where was I on Dec 1st?'" width="300"></p>
 
+## Engineering highlights
+
+- **On-device machine learning:** Apple's MobileCLIP image and text encoders run through Core ML
+  and turn photos and queries into 512-dimension vectors.
+- **Fast ranking:** cosine similarity over the whole library in one Accelerate matrix multiply.
+  Ranking 10,000 vectors takes about 5 ms on an M2 Mac (median of 40 runs, ranking step only).
+  See [`SimilaritySearch.swift`](FrameSeek/Search/SimilaritySearch.swift).
+- **Persistent index:** embeddings are stored in SQLite through its C API, so each photo is
+  encoded only once. See [`EmbeddingStore.swift`](FrameSeek/Data/EmbeddingStore.swift).
+- **Questions in plain English:** Apple's on-device Foundation Models LLM, with a rule-based
+  parser as a fallback. See [`RuleParser.swift`](FrameSeek/Chat/RuleParser.swift).
+
 ## Why this exists
 
 The built-in Photos search is limited to a fixed set of pre-tagged categories. FrameSeek
@@ -64,9 +76,12 @@ Simulator).
 
 ## Testing
 
-Unit tests cover the CLIP tokenizer and the similarity-ranking math — both deterministic,
-pure-logic pieces that don't need a device or a live model to verify. Run with `⌘U` in
-Xcode, or `xcodebuild test`.
+Unit tests ([`FrameSeekTests`](FrameSeekTests)) cover the CLIP tokenizer, similarity ranking,
+the SQLite store, and the question parser. Run them with `⌘U` in Xcode, or:
+
+```bash
+xcodebuild test -scheme FrameSeek -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+```
 
 ## Credits
 
